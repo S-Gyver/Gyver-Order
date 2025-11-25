@@ -1,0 +1,47 @@
+body { 
+    font-family: 'Sarabun', sans-serif; 
+    background-color: #f4f6f9; 
+    padding-bottom: 50px;
+}
+
+/* การ์ดฝั่งขวา ให้สูงเกือบเต็มจอและเลื่อนลงได้ */
+.history-card { 
+    height: 80vh; 
+    overflow-y: auto; 
+    background-color: #fff;
+}
+
+/* --- ปรับรูปในตารางให้เล็กจิ๋ว (แก้ตรงนี้) --- */
+.table-img { 
+    width: 40px !important;   /* บังคับกว้าง 40px (ประมาณ 1cm) */
+    height: 40px !important;  /* บังคับสูง 40px */
+    object-fit: cover;        /* ตัดส่วนเกินออก ไม่ให้รูปบี้ */
+    border-radius: 4px; 
+    border: 1px solid #dee2e6;
+    display: block;           /* จัดการเรื่องเว้นบรรทัด */
+    margin: 0 auto;           /* จัดกึ่งกลางถ้าคอลัมน์กว้าง */
+}
+
+/* จัดข้อความในตารางให้อยู่กึ่งกลางบรรทัด */
+.table td {
+    vertical-align: middle;
+}
+
+/* ปรับแต่ง Scrollbar ให้สวยงาม */
+.history-card::-webkit-scrollbar {
+    width: 8px;
+}
+.history-card::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+.history-card::-webkit-scrollbar-thumb {
+    background: #c1c1c1; 
+    border-radius: 4px;
+}
+.history-card::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8; 
+}
+
+.text-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
