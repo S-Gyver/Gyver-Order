@@ -13,48 +13,93 @@
 
 <body>
 
-    <nav class="top-header d-flex justify-content-between align-items-center px-3 px-md-4 shadow-sm">
+    <!-- แถบด้านบน -->
+    <nav class="navbar navbar-expand-md top-header px-3 shadow-sm position-relative">
 
+        <!-- ซ้าย -->
         <div class="d-flex align-items-center gap-3">
             <span class="fs-4 fw-bold text-white d-none d-md-block">
                 <i class="bi bi-tools"></i> สั่งงาน
             </span>
-            <span class="fs-4 fw-bold text-white d-block d-md-none">
-                <i class="bi bi-tools"></i>
-            </span>
 
-            <div class="mini-info-box">
-                <span id="currentDate">--/--/----</span>
-            </div>
-            <div class="mini-info-box">
-                <span id="currentTime">--.--</span>
-            </div>
+            <div class="mini-info-box" id="currentDate"></div>
+            <div class="mini-info-box" id="currentTime"></div>
         </div>
 
-        <div class="oval-info-box px-5">
+        <!-- กล่องป้ายกลาง -->
+        <div class="center-oval-box px-5 mx-auto d-none d-md-block">
             ออเดอร์งานวันนี้
         </div>
 
-        <div class="nav-menu">
-            <a href="admin.html" class="nav-link-custom">จัดการ Order</a>
-            <a href="#" class="nav-link-custom">S2</a>
-            <a href="#" class="nav-link-custom">S3</a>
-            <a href="#" class="nav-link-custom">S4</a>
+        <!-- Hamburger + เมนูขวา -->
+        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+            <div class="nav-menu">
+                <a href="admin.html" class="nav-link-custom active">จัดการ Order</a>
+                <a href="#" class="nav-link-custom">S2</a>
+                <a href="#" class="nav-link-custom">S3</a>
+                <a href="#" class="nav-link-custom">S4</a>
+            </div>
         </div>
     </nav>
 
+    <!-- กล่องเพลง + visualizer -->
     <div class="container mt-4">
-
         <div class="custom-music-player mb-4">
+
             <div class="player-left">
-                <div class="album-art-icon">
+                <!-- ปุ่มเปิดเลือกเพลง -->
+                <button class="album-art-icon" id="openMusicSelector" type="button">
                     <i class="bi bi-music-note-beamed"></i>
-                </div>
+                </button>
+
                 <div class="track-title" id="trackTitle">
                     กำลังโหลดเพลง...
                 </div>
             </div>
 
+            <!-- Modal เลือกเพลง -->
+            <div class="modal fade" id="musicSelectModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">เลือกเพลง / เพลย์ลิสต์</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+
+                        <div class="modal-body">
+                            <div class="list-group" id="musicListContainer">
+
+                                <button type="button" class="list-group-item list-group-item-action music-choice"
+                                    data-index="0" data-video-id="9jEp4bL0TxU" data-title="🎵 เพลง 1">
+                                    🎵 เพลง 1
+                                </button>
+
+                                <button type="button" class="list-group-item list-group-item-action music-choice"
+                                    data-index="1" data-video-id="DXzqL0LJXQ0" data-title="🎵 เพลง 2">
+                                    🎵 เพลง 2
+                                </button>
+
+                                <button type="button" class="list-group-item list-group-item-action music-choice"
+                                    data-index="2" data-video-id="eJdOTLlzkNU" data-title="🎵 เพลง 3">
+                                    🎵 เพลง 3
+                                </button>
+
+                                <button type="button" class="list-group-item list-group-item-action music-choice"
+                                    data-index="3" data-video-id="0x_vaUOrotU" data-title="🎵 เพลง 4">
+                                    🎵 เพลง 4
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- แถบ visualizer ตรงกลาง -->
             <div class="player-visualizer" id="waveVisualizer">
                 <span></span><span></span><span></span><span></span><span></span>
                 <span></span><span></span><span></span><span></span><span></span>
@@ -65,28 +110,24 @@
                 <span></span><span></span><span></span><span></span><span></span>
             </div>
 
+            <!-- ปุ่มควบคุมเพลง -->
             <div class="player-controls">
-                <button class="ctrl-btn small-btn"><i class="bi bi-skip-backward-fill"></i></button>
-                <button class="ctrl-btn play-btn" id="playPauseBtn">
-                    <i class="bi bi-play-fill" id="playIcon"></i>
-                </button>
-                <button class="ctrl-btn small-btn"><i class="bi bi-skip-forward-fill"></i></button>
+                <button class="ctrl-btn small-btn" id="btnPrev"><i class="bi bi-skip-backward-fill"></i></button>
+                <button class="ctrl-btn play-btn" id="playPauseBtn"><i class="bi bi-play-fill"></i></button>
+                <button class="ctrl-btn small-btn" id="btnNext"><i class="bi bi-skip-forward-fill"></i></button>
+
             </div>
         </div>
 
+        <!-- ตัว player ของ YouTube (ซ่อนไว้) -->
         <div id="hiddenYoutubePlayer" style="position: absolute; top: -9999px; visibility: hidden;"></div>
-
-        <div id="jobsContainer">
-            </div>
-
     </div>
 
     <!-- 🧩 การ์ดงานช่างแบบ S003 Drawing -->
     <div class="container mt-3">
+        <!-- ✅ jobsContainer มีอันเดียวพอ -->
         <div id="jobsContainer" class="job-card-list"></div>
     </div>
-
-    
 
     <!-- 🔔 Popup ยืนยันจบงาน -->
     <div class="modal fade" id="confirmJobModal" tabindex="-1" aria-hidden="true">
@@ -122,6 +163,7 @@
         </div>
     </div>
 
+    <!-- JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="js/config.js"></script>
@@ -129,7 +171,7 @@
     <script src="js/clock.js"></script>
     <script src="js/music-player.js"></script>
 
-    <!-- การ์ดแบบ S003 Drawing ใช้ไฟล์นี้ -->
+    <!-- การ์ดแบบ S003 Drawing -->
     <script src="js/job-view.js"></script>
 
     <!-- ตารางเดิมใช้ชุด action-* เหมือนเดิม -->
